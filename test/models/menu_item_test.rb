@@ -24,4 +24,11 @@ class MenuItemTest < ActiveSupport::TestCase
     menu_item = MenuItem.new(name: "Hello world", price: "0.0", menu: @menu)
     assert menu_item.valid?
   end
+
+  test "should not accept repeated name" do
+    other_menu_item = menu_items(:one)
+
+    menu_item = MenuItem.new(name: other_menu_item.name, price: "0.01", menu: @menu)
+    assert_not menu_item.valid?
+  end
 end
