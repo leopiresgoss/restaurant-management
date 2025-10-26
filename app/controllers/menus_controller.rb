@@ -20,6 +20,6 @@ class MenusController < ApplicationController
   private
 
   def menu_params
-    params.require(:menu).permit(:name, :restaurant_id, menu_items_attributes: [ :name, :price ])
+    params.require(:menu).permit(:name, :restaurant_id, menu_item_ids: [], menu_items_attributes: [ :name, :price ])
   end
 end

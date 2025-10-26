@@ -1,11 +1,9 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
-one:
+coffee:
   name: Coffee
   price: 9.99
-  menu: breakfast
 
-two:
+pancakes:
   name: Pancakes
   price: 20.95
-  menu: breakfast

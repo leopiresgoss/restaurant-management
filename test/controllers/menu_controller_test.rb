@@ -3,7 +3,7 @@ require "test_helper"
 class MenuControllerTest < ActionDispatch::IntegrationTest
   setup do
     @menu = menus(:breakfast)
-    @menu_item = menu_items(:one)
+    @menu_item = menu_items(:coffee)
     @restaurant = restaurants(:bella_italia)
   end
 
@@ -38,7 +38,7 @@ class MenuControllerTest < ActionDispatch::IntegrationTest
     assert_equal @menu_item.price.to_s, breakfast_menu_item["price"]
   end
 
-  test "should create" do
+  test "should create menu and menu items, and use existent menu item" do
     body = {
       menu: {
         name: "Dinner",
@@ -51,7 +51,8 @@ class MenuControllerTest < ActionDispatch::IntegrationTest
             name: "Pizza",
             price: "8.90"
           }
-        ]
+        ],
+        menu_item_ids: [@menu_item.id]
       }
     }
 
@@ -63,13 +64,17 @@ class MenuControllerTest < ActionDispatch::IntegrationTest
     assert_equal dinner_menu["name"], "Dinner"
     assert_equal dinner_menu["restaurant_id"], @restaurant.id
 
-    menu_items = body[:menu][:menu_items_attributes]
+    expected_menu_items = body[:menu][:menu_items_attributes]
+    expected_menu_items << { name: @menu_item.name, price: @menu_item.price.to_s }
 
-    dinner_menu["menu_items"].each_with_index do |item, index|
-      assert_equal item["name"], menu_items[index][:name]
-      assert_equal BigDecimal(item["price"]), BigDecimal(menu_items[index][:price])
+    expected_menu_items.each do |menu_item|
+      found_item = dinner_menu["menu_items"].find { |item| item["name"] == menu_item[:name] }
+
+      assert_equal found_item["name"], menu_item[:name]
+      assert_equal BigDecimal(found_item["price"]), BigDecimal(menu_item[:price])
     end
   end
+
 
     test "should not create when not valid" do
     body = {
