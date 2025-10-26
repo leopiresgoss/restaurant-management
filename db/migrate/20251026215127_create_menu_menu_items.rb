@@ -8,7 +8,7 @@ class CreateMenuMenuItems < ActiveRecord::Migration[8.1]
     end
 
     # unique index to prevent duplicate associations
-    add_index :menu_menu_items, [:menu_id, :menu_item_id], unique: true
+    add_index :menu_menu_items, [ :menu_id, :menu_item_id ], unique: true
 
     # Migrate existing data before removing the old foreign key
     reversible do |dir|

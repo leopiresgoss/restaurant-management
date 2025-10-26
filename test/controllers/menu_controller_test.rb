@@ -52,7 +52,7 @@ class MenuControllerTest < ActionDispatch::IntegrationTest
             price: "8.90"
           }
         ],
-        menu_item_ids: [@menu_item.id]
+        menu_item_ids: [ @menu_item.id ]
       }
     }
 
