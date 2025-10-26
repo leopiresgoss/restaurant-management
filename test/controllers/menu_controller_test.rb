@@ -4,6 +4,7 @@ class MenuControllerTest < ActionDispatch::IntegrationTest
   setup do
     @menu = menus(:breakfast)
     @menu_item = menu_items(:one)
+    @restaurant = restaurants(:bella_italia)
   end
 
   test "should get index as json" do
@@ -15,6 +16,7 @@ class MenuControllerTest < ActionDispatch::IntegrationTest
     response_data = JSON.parse(@response.body)
     breakfast_menu = response_data.find { |menu| menu["id"] == @menu.id }
     assert_equal @menu.name, breakfast_menu["name"]
+    assert_equal @menu.restaurant_id, breakfast_menu["restaurant_id"]
 
     breakfast_menu_item = breakfast_menu["menu_items"].find { |item| item["id"] == @menu_item.id }
     assert_equal @menu_item.name, breakfast_menu_item["name"]
@@ -29,6 +31,7 @@ class MenuControllerTest < ActionDispatch::IntegrationTest
 
     breakfast_menu = JSON.parse(@response.body)
     assert_equal @menu.name, breakfast_menu["name"]
+    assert_equal @menu.restaurant_id, breakfast_menu["restaurant_id"]
 
     breakfast_menu_item = breakfast_menu["menu_items"].find { |item| item["id"] == @menu_item.id }
     assert_equal @menu_item.name, breakfast_menu_item["name"]
@@ -39,6 +42,7 @@ class MenuControllerTest < ActionDispatch::IntegrationTest
     body = {
       menu: {
         name: "Dinner",
+        restaurant_id: @restaurant.id,
         menu_items_attributes: [
           {
             name: "Pasta",
@@ -57,6 +61,7 @@ class MenuControllerTest < ActionDispatch::IntegrationTest
 
     dinner_menu = JSON.parse(@response.body)
     assert_equal dinner_menu["name"], "Dinner"
+    assert_equal dinner_menu["restaurant_id"], @restaurant.id
 
     menu_items = body[:menu][:menu_items_attributes]
 

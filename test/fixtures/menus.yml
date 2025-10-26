@@ -2,6 +2,8 @@
 
 breakfast:
   name: Breakfast
+  restaurant: vegan_house
 
 lunch:
-  name: Lunchs
+  name: Lunch
+  restaurant: bella_italia
