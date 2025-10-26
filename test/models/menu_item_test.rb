@@ -1,7 +1,7 @@
 require "test_helper"
 
 class MenuItemTest < ActiveSupport::TestCase
-   def setup
+  def setup
     @menu = menus(:breakfast)
   end
 
