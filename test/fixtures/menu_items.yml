@@ -3,7 +3,9 @@
 one:
   name: MyString
   price: 9.99
+  menu: breakfast
 
 two:
   name: MyString
   price: 9.99
+  menu: breakfast
