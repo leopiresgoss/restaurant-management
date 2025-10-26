@@ -1,0 +1,25 @@
+class MenusController < ApplicationController
+  def index
+    @menus = Menu.joins(:menu_items).all
+  end
+
+  def show
+    @menu = Menu.find(params[:id].to_i)
+  end
+
+  def create
+    @menu = Menu.new(menu_params)
+
+    unless @menu.save
+      render json: { errors: @menu.errors }, status: :unprocessable_entity and return
+    end
+
+    render :show, formats: [ :json ], status: :created
+  end
+
+  private
+
+  def menu_params
+    params.require(:menu).permit(:name, menu_items_attributes: [ :name, :price ])
+  end
+end
