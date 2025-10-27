@@ -25,6 +25,7 @@ class MenuControllerTest < ActionDispatch::IntegrationTest
 
     empty_menu = response_data.find { |menu| menu["id"] == @empty_menu.id }
     assert_equal empty_menu["id"], @empty_menu.id
+    assert_equal response_data.find_all { |menu| menu["id"] == @empty_menu.id }.length, 1
   end
 
   test "should get show" do

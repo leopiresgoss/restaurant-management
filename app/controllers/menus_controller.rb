@@ -1,6 +1,6 @@
 class MenusController < ApplicationController
   def index
-    @menus = Menu.left_outer_joins(:menu_items).all
+    @menus = Menu.left_outer_joins(:menu_items).all.distinct
   end
 
   def show
