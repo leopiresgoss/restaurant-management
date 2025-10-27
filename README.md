@@ -160,7 +160,73 @@ Required params:
 }
 ```
 
-### Menu
+### Restaurants
+
+#### List all restaurants `GET /restaurants`
+
+**Response**
+
+```json
+[
+  {
+    "id": 1,
+    "name": "Vegan House",
+    "menus": [
+      {
+        "id": 13,
+        "restaurant_id": 1,
+        "name": "Breakfast",
+        "created_at": "2025-10-27T23:28:43.400Z",
+        "updated_at": "2025-10-27T23:28:43.400Z",
+        "menu_items": [
+          {
+            "id": 16,
+            "name": "Boiled eggs",
+            "price": "0.32"
+          },
+          {
+            "id": 17,
+            "name": "Pancakes",
+            "price": "5.32"
+          }
+        ]
+      }
+    ]
+  }
+]
+```
+
+#### Get restaurant details `GET /restaurants/:id`
+
+**Response**
+
+```json
+{
+  "id": 1,
+  "name": "Vegan House",
+  "menus": [
+    {
+      "id": 13,
+      "restaurant_id": 1,
+      "name": "Breakfast",
+      "created_at": "2025-10-27T23:28:43.400Z",
+      "updated_at": "2025-10-27T23:28:43.400Z",
+      "menu_items": [
+        {
+          "id": 16,
+          "name": "Boiled eggs",
+          "price": "0.32"
+        },
+        {
+          "id": 17,
+          "name": "Pancakes",
+          "price": "5.32"
+        }
+      ]
+    }
+  ]
+}
+```
 
 #### Create Menu `POST /restaurants`
 
