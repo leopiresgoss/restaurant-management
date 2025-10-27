@@ -1,6 +1,6 @@
 class MenusController < ApplicationController
   def index
-    @menus = Menu.joins(:menu_items).all
+    @menus = Menu.left_outer_joins(:menu_items).all.distinct
   end
 
   def show
@@ -20,6 +20,6 @@ class MenusController < ApplicationController
   private
 
   def menu_params
-    params.require(:menu).permit(:name, menu_items_attributes: [ :name, :price ])
+    params.require(:menu).permit(:name, :restaurant_id, menu_item_ids: [], menu_items_attributes: [ :name, :price ])
   end
 end

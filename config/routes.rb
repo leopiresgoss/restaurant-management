@@ -9,4 +9,5 @@ Rails.application.routes.draw do
   # root "posts#index"
 
   resources :menus, only: [ :index, :show, :create ]
+  resources :restaurants, only: [ :index, :show, :create ]
 end
