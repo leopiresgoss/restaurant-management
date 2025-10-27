@@ -5,6 +5,7 @@ class MenuControllerTest < ActionDispatch::IntegrationTest
     @menu = menus(:breakfast)
     @menu_item = menu_items(:coffee)
     @restaurant = restaurants(:vegan_house)
+    @empty_menu = Menu.create(restaurant: @restaurant, name: "Empty menu")
   end
 
   test "should get index as json" do
@@ -21,6 +22,9 @@ class MenuControllerTest < ActionDispatch::IntegrationTest
     breakfast_menu_item = breakfast_menu["menu_items"].find { |item| item["id"] == @menu_item.id }
     assert_equal @menu_item.name, breakfast_menu_item["name"]
     assert_equal @menu_item.price.to_s, breakfast_menu_item["price"]
+
+    empty_menu = response_data.find { |menu| menu["id"] == @empty_menu.id }
+    assert_equal empty_menu["id"], @empty_menu.id
   end
 
   test "should get show" do
