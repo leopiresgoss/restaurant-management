@@ -12,7 +12,7 @@
 
 #### Step 1:
 
-- Clone this repo locally using either github desktop or using the clone link provided by the green button on the top right.
+- Clone this repo locally using either GitHub Desktop or using the clone link provided by the green button on the top right.
 
 - Alternatively, you can just download the complete zip file and extract the folder in your directory
 
@@ -49,20 +49,21 @@ To run the tests:
 ```json
 [
   {
-    "id": 3,
-    "name": "Dinner",
-    "created_at": "2025-10-26T19:11:14.001Z",
-    "updated_at": "2025-10-26T19:11:14.001Z",
+    "id": 13,
+    "restaurant_id": 1,
+    "name": "Breakfast",
+    "created_at": "2025-10-27T23:28:43.400Z",
+    "updated_at": "2025-10-27T23:28:43.400Z",
     "menu_items": [
       {
-        "id": 1,
-        "name": "Pasta",
-        "price": "5.2"
+        "id": 16,
+        "name": "Boiled eggs",
+        "price": "0.32"
       },
       {
-        "id": 2,
-        "name": "Pizza",
-        "price": "8.9"
+        "id": 17,
+        "name": "Pancakes",
+        "price": "5.32"
       }
     ]
   }
@@ -75,21 +76,21 @@ To run the tests:
 
 ```json
 {
-  "id": 3,
-  "restaurant_id": null,
-  "name": "Dinner",
-  "created_at": "2025-10-26T19:11:14.001Z",
-  "updated_at": "2025-10-26T19:11:14.001Z",
+  "id": 13,
+  "restaurant_id": 1,
+  "name": "Breakfast",
+  "created_at": "2025-10-27T23:28:43.400Z",
+  "updated_at": "2025-10-27T23:28:43.400Z",
   "menu_items": [
     {
-      "id": 1,
-      "name": "Pasta",
-      "price": "5.2"
+      "id": 16,
+      "name": "Boiled eggs",
+      "price": "0.32"
     },
     {
-      "id": 2,
-      "name": "Pizza",
-      "price": "8.9"
+      "id": 17,
+      "name": "Pancakes",
+      "price": "5.32"
     }
   ]
 }
@@ -99,18 +100,24 @@ To run the tests:
 
 **Body**
 
+Required params:
+  - `restaurant_id`
+  - `name`
+  - `name` and `price`, if menu item attribute
 
 ```json
 {
   "menu": {
-    "name": "Dinner",
+    "name": "Breakfast",
+    "restaurant_id": 1,
+    "menu_items_ids": [],
     "menu_items_attributes": [
       {
-        "name": "Baked potato",
-        "price": "10.20"
+        "name": "Boiled eggs",
+        "price": "0.32"
       }, {
-        "name": "Fish burguer",
-        "price": "18.90"
+        "name": "Pancakes",
+        "price": "5.32"
       }
     ]
   }
@@ -121,20 +128,21 @@ To run the tests:
 
 ```json
 {
-  "id": 12,
-  "name": "Dinner",
-  "created_at": "2025-10-27T00:04:49.034Z",
-  "updated_at": "2025-10-27T00:04:49.034Z",
+  "id": 13,
+  "restaurant_id": 1,
+  "name": "Breakfast",
+  "created_at": "2025-10-27T23:28:43.400Z",
+  "updated_at": "2025-10-27T23:28:43.400Z",
   "menu_items": [
     {
-      "id": 14,
-      "name": "Baked potato",
-      "price": "10.2"
+      "id": 16,
+      "name": "Boiled eggs",
+      "price": "0.32"
     },
     {
-      "id": 15,
-      "name": "Fish burguer",
-      "price": "18.9"
+      "id": 17,
+      "name": "Pancakes",
+      "price": "5.32"
     }
   ]
 }
@@ -151,3 +159,48 @@ To run the tests:
   }
 }
 ```
+
+### Menu
+
+#### Create Menu `POST /restaurants`
+
+**Body**
+
+Required params:
+  - `name`
+
+```json
+{
+  "restaurant": {
+    "name": "Vegan House"
+  }
+}
+```
+
+**Success response**
+
+```json
+{
+  "id": 1,
+  "name": "Vegan House",
+  "menus": []
+}
+```
+
+**Unprocessable entity response**
+
+```json
+{
+  "errors": {
+    "name": [
+      "can't be blank"
+    ]
+  }
+}
+```
+
+## Changelog
+
+- [v.0.1.0](https://github.com/leopiresgoss/restaurant-management/tree/v0.1.0) - Level 1 - Basic menu
+- [v.0.1.1](https://github.com/leopiresgoss/restaurant-management/tree/v0.1.0) - Fix: update ReadMe with Level 1 documentation
+
