@@ -4,7 +4,7 @@ class MenuControllerTest < ActionDispatch::IntegrationTest
   setup do
     @menu = menus(:breakfast)
     @menu_item = menu_items(:coffee)
-    @restaurant = restaurants(:bella_italia)
+    @restaurant = restaurants(:vegan_house)
   end
 
   test "should get index as json" do
