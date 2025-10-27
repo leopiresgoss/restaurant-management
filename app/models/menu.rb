@@ -7,4 +7,5 @@ class Menu < ApplicationRecord
   accepts_nested_attributes_for :menu_items, allow_destroy: true
 
   validates :name, presence: true
+  validates :restaurant, presence: true
 end
