@@ -1,4 +1,5 @@
 class DataImport < ApplicationRecord
+  has_many :menu_items
   has_one_attached :file
 
   validates :file, presence: true

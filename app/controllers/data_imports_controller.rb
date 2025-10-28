@@ -3,7 +3,11 @@ class DataImportsController < ApplicationController
     @data_import = DataImport.new(data_import_params)
 
     if @data_import.save
-      render json: { message: "Data import created successfully" }, status: :created
+      file = @data_import.file.download
+      importer = RestaurantDataImport.new(file, data_import_id: @data_import.id)
+      importer.import
+
+      render json: { menu_items: importer.menu_items_results }, status: :created
     else
       render json: { errors: @data_import.errors.full_messages }, status: :unprocessable_entity
     end
