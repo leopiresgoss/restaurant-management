@@ -1,0 +1,4 @@
+success_import_file:
+  name: file
+  record: success_import_file (DataImport)
+  blob: success_import_file_blob
