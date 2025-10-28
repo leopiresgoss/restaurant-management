@@ -10,4 +10,5 @@ Rails.application.routes.draw do
 
   resources :menus, only: [ :index, :show, :create ]
   resources :restaurants, only: [ :index, :show, :create ]
+  resources :data_imports, only: [ :create ]
 end
