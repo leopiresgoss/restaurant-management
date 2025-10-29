@@ -51,4 +51,5 @@ To run the tests:
 ## Possible features/improvements
 - Add the menu item name uniqueness rule only related to the restaurant, since a MenuItem from one restaurant could have the same name in another. In the feature, this topic can be improved.
 - Add better API documentation, for example, using Swagger
-- Make the file import reading asynchronous for bigger files 
+- Make the file import reading asynchronous for bigger files
+- Add list endpoints pagination
