@@ -6,8 +6,9 @@ Rails.application.routes.draw do
   get "up" => "rails/health#show", as: :rails_health_check
 
   # Defines the root path route ("/")
-  # root "posts#index"
+  root "restaurants#index"
 
   resources :menus, only: [ :index, :show, :create ]
   resources :restaurants, only: [ :index, :show, :create ]
+  resources :data_imports, only: [ :create ]
 end

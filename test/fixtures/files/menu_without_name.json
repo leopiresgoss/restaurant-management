@@ -1,0 +1,30 @@
+{
+  "restaurants": [
+    {
+      "name": "Italian's Pizza",
+      "menus": [
+        {
+          "menu_items": [
+            {
+              "name": "Sicilian Pizza",
+              "price": 10
+            }
+          ]
+        },
+        {
+          "name": "Dinner",
+          "menu_items": [
+            {
+              "name": "Chocolate Calzone",
+              "price": 12
+            },
+            {
+              "name": "Neapolitan pizza",
+              "price": 12.25
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

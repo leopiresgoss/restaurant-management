@@ -1,0 +1,31 @@
+{
+  "restaurants": [
+    {
+      "name": "Hawaiian's Pizza",
+      "menus": [
+        {
+          "name": "Lunch",
+          "menu_items": [
+            {
+              "name": "Hawaiian Pizza",
+              "price": 10
+            }
+          ]
+        },
+        {
+          "name": "Dinner",
+          "menu_items": [
+            {
+              "name": "Hawaiian Pizza",
+              "price": 12
+            },
+            {
+              "name": "Hawaiian Pizza with Ice Cream",
+              "price": 12.25
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
