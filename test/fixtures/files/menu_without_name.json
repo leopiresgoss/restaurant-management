@@ -1,12 +1,12 @@
 {
   "restaurants": [
     {
-      "name": "Papa's Pizza",
+      "name": "Italian's Pizza",
       "menus": [
         {
           "menu_items": [
             {
-              "name": "Pepperoni Pizza",
+              "name": "Sicilian Pizza",
               "price": 10
             }
           ]
@@ -15,11 +15,11 @@
           "name": "Dinner",
           "menu_items": [
             {
-              "name": "Calzone",
+              "name": "Chocolate Calzone",
               "price": 12
             },
             {
-              "name": "Chocolate Pizza with Ice Cream",
+              "name": "Neapolitan pizza",
               "price": 12.25
             }
           ]

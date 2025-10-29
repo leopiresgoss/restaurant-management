@@ -1,13 +1,13 @@
 {
   "restaurants": [
     {
-      "name": "Papa's Pizza",
+      "name": "Hawaiian's Pizza",
       "menus": [
         {
           "name": "Lunch",
           "menu_items": [
             {
-              "name": "Pepperoni Pizza",
+              "name": "Hawaiian Pizza",
               "price": 10
             }
           ]
@@ -16,11 +16,11 @@
           "name": "Dinner",
           "menu_items": [
             {
-              "name": "Pepperoni Pizza",
+              "name": "Hawaiian Pizza",
               "price": 12
             },
             {
-              "name": "Chocolate Pizza with Ice Cream",
+              "name": "Hawaiian Pizza with Ice Cream",
               "price": 12.25
             }
           ]
