@@ -85,10 +85,10 @@ class RestaurantDataImport
         @menu_items_results << {
                                   id: nil,
                                   status: "error",
-                                  error_message: @error[:message],
                                   restaurant_name: restaurant_name,
                                   menu_name: menu_name,
-                                  item_name: menu_item_name
+                                  item_name: menu_item_name,
+                                  error_message: @error[:message]
                                 }
       end
 
