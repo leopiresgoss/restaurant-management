@@ -1,0 +1,30 @@
+{
+  "restaurants": [
+    {
+      "menus": [
+        {
+          "name": "Lunch",
+          "menu_items": [
+            {
+              "name": "Pepperoni Pizza",
+              "price": 10
+            }
+          ]
+        },
+        {
+          "name": "Dinner",
+          "menu_items": [
+            {
+              "name": "Calzone",
+              "price": 12
+            },
+            {
+              "name": "Chocolate Pizza with Ice Cream",
+              "price": 12.25
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
