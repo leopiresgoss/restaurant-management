@@ -44,5 +44,11 @@ To run the tests:
 ## Changelog
 
 - [v.0.1.0](https://github.com/leopiresgoss/restaurant-management/tree/v0.1.0) - Level 1 - Basic menu
-- [v.0.1.1](https://github.com/leopiresgoss/restaurant-management/tree/v0.1.0) - Fix: update ReadMe with Level 1 documentation
+- [v.0.1.1](https://github.com/leopiresgoss/restaurant-management/tree/v0.1.1) - Fix: update ReadMe with Level 1 documentation
+- [v.0.2.0](https://github.com/leopiresgoss/restaurant-management/tree/v0.2.0) - Level 2 - Multiple menus and restaurant
+- [v.0.3.0](https://github.com/leopiresgoss/restaurant-management/tree/v0.3.0) - Level 3 - JSON Import
 
+## Possible features/improvements
+- Add the menu item name uniqueness rule only related to the restaurant, since a MenuItem from one restaurant could have the same name in another. In the feature, this topic can be improved.
+- Add better API documentation, for example, using Swagger
+- Make the file import reading asynchronous for bigger files 
