@@ -18,7 +18,6 @@ class RestaurantDataImport
 
   def import_restaurants(payload:)
     payload&.each do |restaurant_payload|
-
       restaurant_name = restaurant_payload["name"]
       restaurant = Restaurant.create(name: restaurant_name)
 
